@@ -25,37 +25,71 @@
   text-align: center;
 }
 
-/* Staggered Vertical Masonry Columns */
-.skills-masonry {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-  align-items: start;
-  margin-top: 1rem;
-}
-
-.skills-column {
+/* Marquee styles */
+.skills-marquee-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2rem;
+  margin-top: 3rem;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-/* Offsets to create the staggered masonry layout */
-.skills-column.col-1 {
-  margin-top: 0;
+.marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 2rem;
+  /* Mask to fade out edges */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
 }
 
-.skills-column.col-2 {
-  margin-top: 3.5rem;
+.marquee__content {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 2rem;
+  min-width: 100%;
+  animation: scroll 30s linear infinite;
 }
 
-.skills-column.col-3 {
-  margin-top: -1.5rem;
+.marquee.reverse .marquee__content {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee__content {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - 2rem));
+  }
 }
 
 /* Float Animations for staggered movement */
 .skills-card-wrapper {
   transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  width: 350px;
+  flex-shrink: 0;
 }
 
 .floating-card {
@@ -154,15 +188,8 @@
 
 /* Responsive adjustments */
 @media screen and (max-width: 900px) {
-  .skills-masonry {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
-
-  .skills-column.col-1,
-  .skills-column.col-2,
-  .skills-column.col-3 {
-    margin-top: 0;
+  .skills-card-wrapper {
+    width: 300px;
   }
 
   .skill-category {
@@ -175,9 +202,25 @@
 }
 
 @media screen and (max-width: 600px) {
-  .skills-masonry {
-    grid-template-columns: 1fr;
+  .skills-card-wrapper {
+    width: 260px;
+  }
+
+  .marquee {
     gap: 1.25rem;
+  }
+
+  .marquee__content {
+    gap: 1.25rem;
+  }
+
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - 1.25rem));
+    }
   }
 
   .skills-section {

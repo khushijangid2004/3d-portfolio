@@ -201,9 +201,9 @@ const Skills = () => {
 
   useEffect(() => {
     if (!sectionRef.current) return;
-    const elements = sectionRef.current.querySelectorAll(".skills-card-wrapper");
+    const marquees = sectionRef.current.querySelectorAll(".marquee");
     gsap.fromTo(
-      elements,
+      marquees,
       { opacity: 0, y: 50 },
       {
         opacity: 1,
@@ -219,22 +219,25 @@ const Skills = () => {
     );
   }, []);
 
+  const row1 = skillCategories;
+
   return (
     <section className="skills-section section-container" id="skills" ref={sectionRef}>
       <div className="skills-container">
         <h2 className="section-title">TECHNICAL SKILLS</h2>
 
-        <div className="skills-masonry">
-          <div className="skills-column col-1">
-            <SkillCard {...skillCategories[0]} index={0} /> {/* Frontend */}
-            <SkillCard {...skillCategories[2]} index={2} /> {/* Database */}
-          </div>
-          <div className="skills-column col-2">
-            <SkillCard {...skillCategories[1]} index={1} /> {/* Backend */}
-            <SkillCard {...skillCategories[3]} index={3} /> {/* Mobile Development */}
-          </div>
-          <div className="skills-column col-3">
-            <SkillCard {...skillCategories[4]} index={4} /> {/* Developer Tools */}
+        <div className="skills-marquee-wrapper">
+          <div className="marquee">
+            <div className="marquee__content">
+              {row1.map((item, i) => (
+                <SkillCard key={`r1-1-${i}`} {...item} index={i} />
+              ))}
+            </div>
+            <div className="marquee__content" aria-hidden="true">
+              {row1.map((item, i) => (
+                <SkillCard key={`r1-2-${i}`} {...item} index={i} />
+              ))}
+            </div>
           </div>
         </div>
       </div>
