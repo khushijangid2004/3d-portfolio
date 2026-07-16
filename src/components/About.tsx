@@ -21,7 +21,11 @@ const About = () => {
         stagger: 0.15,
         duration: 1.1,
         ease: "power3.out",
-        scrollTrigger: { trigger: section, start: "top 80%" },
+        scrollTrigger: { 
+          trigger: section, 
+          start: "top 80%",
+          toggleActions: "play reverse play reverse"
+        },
       }
     );
 
@@ -35,7 +39,11 @@ const About = () => {
         duration: 1.0,
         ease: "power3.out",
         delay: 0.2,
-        scrollTrigger: { trigger: section, start: "top 78%" },
+        scrollTrigger: { 
+          trigger: section, 
+          start: "top 78%",
+          toggleActions: "play reverse play reverse"
+        },
       }
     );
   }, []);

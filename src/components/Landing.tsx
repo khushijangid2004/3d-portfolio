@@ -1,10 +1,57 @@
-import { PropsWithChildren, useEffect } from "react";
+import { PropsWithChildren, useEffect, useState } from "react";
 import { FiGithub, FiLinkedin, FiFileText, FiArrowDown } from "react-icons/fi";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { smoother } from "./Navbar";
 import "./styles/Landing.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const ROLES = [
+  "Full Stack Developer",
+  "Software Engineer",
+  "React.js Developer",
+  "Node.js Developer",
+  "MERN Stack Developer",
+  "Building Scalable Web Apps"
+];
+
+const TypewriterText = ({ texts, typingSpeed = 80, deletingSpeed = 40, pauseDelay = 1500 }: { texts: string[], typingSpeed?: number, deletingSpeed?: number, pauseDelay?: number }) => {
+  const [currentText, setCurrentText] = useState("");
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const fullText = texts[currentIndex];
+
+    if (isDeleting) {
+      timer = setTimeout(() => {
+        setCurrentText((prev) => prev.substring(0, prev.length - 1));
+        if (currentText.length <= 1) {
+          setIsDeleting(false);
+          setCurrentIndex((prev) => (prev + 1) % texts.length);
+        }
+      }, deletingSpeed);
+    } else {
+      timer = setTimeout(() => {
+        setCurrentText((prev) => fullText.substring(0, prev.length + 1));
+        if (currentText.length === fullText.length) {
+          timer = setTimeout(() => setIsDeleting(true), pauseDelay);
+        }
+      }, typingSpeed);
+    }
+
+    return () => clearTimeout(timer);
+  }, [currentText, isDeleting, currentIndex, texts, typingSpeed, deletingSpeed, pauseDelay]);
+
+  return (
+    <>
+      {currentText}
+      <span className="cursor-blink">|</span>
+    </>
+  );
+};
 
 const Landing = ({ children }: PropsWithChildren) => {
   useEffect(() => {
@@ -12,6 +59,37 @@ const Landing = ({ children }: PropsWithChildren) => {
     // Wait for a brief moment to ensure ScrollSmoother in Navbar is fully initialized first
     const timer = setTimeout(() => {
       ctx = gsap.context(() => {
+        // --- ENTRANCE ANIMATION ---
+        const entranceTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        
+        entranceTl.from(".landing-bg-text", { 
+          opacity: 0, 
+          scale: 0.95, 
+          duration: 1.5 
+        });
+        
+        entranceTl.from(".greeting, .name, .role, .bio, .availability", { 
+          opacity: 0, 
+          y: 40, 
+          duration: 1, 
+          stagger: 0.15 
+        }, "-=1.2");
+        
+        entranceTl.from(".hero-ctas > *", { 
+          opacity: 0, 
+          y: 20, 
+          duration: 0.8, 
+          stagger: 0.1 
+        }, "-=0.6");
+        
+        entranceTl.from(".stat-block", { 
+          opacity: 0, 
+          x: 40, 
+          duration: 1, 
+          stagger: 0.15 
+        }, "-=1.0");
+
+        // --- SCROLL ANIMATION ---
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: "#landingDiv",
@@ -43,7 +121,10 @@ const Landing = ({ children }: PropsWithChildren) => {
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) {
+      if (smoother) smoother.scrollTo(el, true, "top top");
+      else el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -68,7 +149,7 @@ const Landing = ({ children }: PropsWithChildren) => {
               </div>
 
               {/* Role */}
-              <h2 className="role landing-info-h2">Full Stack Developer</h2>
+              <h2 className="role landing-info-h2"><TypewriterText texts={ROLES} /></h2>
 
               {/* Bio — resume-sourced, no invented content */}
               <p className="bio landing-h2-info">

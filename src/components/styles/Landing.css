@@ -49,12 +49,14 @@
 .landing-left {
   flex: 1;
   padding-left: 2rem;
+  padding-top: 4rem; /* push content down from navbar */
   z-index: 11;
 }
 
 .greeting {
   font-size: 1.1rem;
   font-weight: 400;
+  margin-top: 1.5rem; /* extra gap between logo/navbar and greeting */
   margin-bottom: 0.4rem;
   color: rgba(255, 255, 255, 0.75);
   letter-spacing: 0.5px;
@@ -72,18 +74,35 @@
 }
 
 .role {
-  font-size: 1.1rem;
-  color: var(--accentColor);
-  font-weight: 500;
+  font-family: "Caveat", cursive;
+  font-size: 2rem;
+  font-weight: 700;
   margin-bottom: 1.25rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  color: #ff8c00;
+  -webkit-text-fill-color: #ff8c00;
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 .bio {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.6);
-  max-width: 380px;
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 400px;
   line-height: 1.75;
   margin-bottom: 1.5rem;
 }

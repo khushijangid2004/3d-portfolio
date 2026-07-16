@@ -64,7 +64,11 @@ const Work = () => {
         opacity: 1, x: 0,
         duration: 1.2,
         ease: "power3.out",
-        scrollTrigger: { trigger: section, start: "top 78%" },
+        scrollTrigger: { 
+          trigger: section, 
+          start: "top 78%",
+          toggleActions: "play reverse play reverse"
+        },
       }
     );
 
@@ -76,7 +80,11 @@ const Work = () => {
         duration: 1.0,
         ease: "power3.out",
         delay: 0.1,
-        scrollTrigger: { trigger: section, start: "top 78%" },
+        scrollTrigger: { 
+          trigger: section, 
+          start: "top 78%",
+          toggleActions: "play reverse play reverse"
+        },
       }
     );
 
@@ -88,7 +96,11 @@ const Work = () => {
         duration: 1.3,
         ease: "power3.out",
         delay: 0.15,
-        scrollTrigger: { trigger: section, start: "top 75%" },
+        scrollTrigger: { 
+          trigger: section, 
+          start: "top 75%",
+          toggleActions: "play reverse play reverse"
+        },
       }
     );
   }, []);
