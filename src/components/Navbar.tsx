@@ -161,6 +161,13 @@ const Navbar = () => {
             {link.label}
           </a>
         ))}
+        <a
+          href="#contact"
+          className="mobile-nav-link mobile-cta"
+          onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }}
+        >
+          Hire Me →
+        </a>
         <div className="mobile-social">
           <a href="https://github.com/khushijangid2004" target="_blank" rel="noreferrer" aria-label="GitHub">
             <FiGithub />

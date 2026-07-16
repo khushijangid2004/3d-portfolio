@@ -228,3 +228,30 @@
     justify-content: left;
   }
 }
+
+/* ── Mobile: single column layout ── */
+@media screen and (max-width: 768px) {
+  .career-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .career-section {
+    padding: 3rem 0;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .edu-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .process-item {
+    gap: 1rem;
+  }
+}

@@ -165,6 +165,15 @@
 }
 .mobile-nav-link:hover { color: var(--accentColor); }
 
+.mobile-cta {
+  color: var(--accentColor) !important;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1rem;
+  width: 100%;
+}
+
 .mobile-social {
   display: flex;
   gap: 1.25rem;
