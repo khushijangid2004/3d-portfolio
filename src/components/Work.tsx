@@ -33,8 +33,23 @@ const projects = [
     tech: ["React.js", "GSAP", "Three.js", "TypeScript"],
     image: "/images/portfolio.png",
     links: [
-      { type: "Live Demo", url: "https://khushijangid.dev", icon: <FiExternalLink />, disabled: false },
+      { type: "Live Demo", url: "https://3d-portfolio-coral-one.vercel.app/", icon: <FiExternalLink />, disabled: false },
       { type: "GitHub", url: "https://github.com/khushijangid2004", icon: <FiGithub />, disabled: false },
+    ],
+  },
+  {
+    number: "03",
+    year: "2026",
+    badge: "Personal Project",
+    category: "Weather Analytics",
+    title: "SkyCast Weather Dashboard",
+    description:
+      "A modern weather analytics dashboard delivering real-time forecasts, historical insights, air quality monitoring, and interactive data visualization. Built using React, Tailwind CSS, Recharts, Axios, and Open-Meteo APIs.",
+    tech: ["React.js", "Tailwind CSS", "Axios", "Recharts", "Open-Meteo API"],
+    image: "/images/weather.png",
+    links: [
+      { type: "Live Demo", url: "https://weather-dashboard-4kmj-rltn9isfn-khushijangid2004s-projects.vercel.app", icon: <FiExternalLink />, disabled: false },
+      { type: "GitHub", url: "#", icon: <FiGithub />, disabled: false },
     ],
   },
 ];
