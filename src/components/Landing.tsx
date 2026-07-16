@@ -182,7 +182,7 @@ const Landing = ({ children }: PropsWithChildren) => {
                 </button>
 
                 <a
-                  href="/Khushi_Jangid_Resume.pdf"
+                  href="/models/Khushi_Jangid_Resume.pdf"
                   download="Khushi_Jangid_Resume.pdf"
                   className="cta-secondary"
                   aria-label="Download Khushi Jangid's Resume"
