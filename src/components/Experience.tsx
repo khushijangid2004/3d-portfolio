@@ -50,7 +50,7 @@ const Experience = () => {
             <div className="timeline-content">
               <div className="timeline-header">
                 <h3 className="role-title">Full Stack Developer Intern</h3>
-                <span className="timeline-date">Present</span>
+                <span className="timeline-date">Dec 2025 - July 2026</span>
               </div>
               <h4 className="company-name">LawDocs</h4>
               <ul className="responsibilities">
