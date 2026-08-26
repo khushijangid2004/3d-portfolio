@@ -3,6 +3,7 @@ import Landing from "./Landing";
 import Navbar from "./Navbar";
 import About from "./About";
 import Experience from "./Experience";
+import Education from "./Education";
 import Work from "./Work";
 import Skills from "./Skills";
 import Certifications from "./Certifications";
@@ -39,6 +40,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Landing>{children}</Landing>
             <About />
             <Experience />
+            <Education />
             <Work />
             <Skills />
             <Certifications />

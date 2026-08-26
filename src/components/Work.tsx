@@ -82,7 +82,6 @@ const Work = () => {
         scrollTrigger: { 
           trigger: section, 
           start: "top 78%",
-          toggleActions: "play reverse play reverse"
         },
       }
     );
@@ -98,7 +97,6 @@ const Work = () => {
         scrollTrigger: { 
           trigger: section, 
           start: "top 78%",
-          toggleActions: "play reverse play reverse"
         },
       }
     );
@@ -114,7 +112,6 @@ const Work = () => {
         scrollTrigger: { 
           trigger: section, 
           start: "top 75%",
-          toggleActions: "play reverse play reverse"
         },
       }
     );

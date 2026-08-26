@@ -44,7 +44,7 @@ const Experience = () => {
         <h2 className="section-title exp-animate">EXPERIENCE</h2>
 
         <div className="timeline">
-          {/* Experience Item */}
+          {/* LawDocs Intern */}
           <div className="timeline-item exp-animate">
             <div className="timeline-dot"></div>
             <div className="timeline-content">
@@ -66,17 +66,24 @@ const Experience = () => {
             </div>
           </div>
 
-          {/* Education Item (Integrated into timeline to save space, or kept in About. The prompt didn't specify, but timeline is good for both) */}
+          {/* Regex Software Intern */}
           <div className="timeline-item exp-animate">
             <div className="timeline-dot"></div>
             <div className="timeline-content">
               <div className="timeline-header">
-                <h3 className="role-title">B.Tech in Information Technology</h3>
-                <span className="timeline-date">2022 - 2026</span>
+                <h3 className="role-title">Full Stack Development Intern</h3>
+                <span className="timeline-date">June 2025 – August 2025</span>
               </div>
-              <h4 className="company-name">SKIT College (Rajasthan Technical University), Jaipur</h4>
+              <h4 className="company-name">Regex Software | Jaipur, Rajasthan</h4>
+              <ul className="responsibilities">
+                <li>Completed a 45-day Full Stack Development Internship.</li>
+                <li>Worked on frontend and backend web development.</li>
+                <li>Gained practical experience in developing and enhancing web applications.</li>
+                <li>Received a Certificate of Completion.</li>
+              </ul>
             </div>
           </div>
+
         </div>
       </div>
     </section>
