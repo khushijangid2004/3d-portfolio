@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const skillCategories = [
   {
     title: "Frontend",
-    skills: ["React.js", "React Native", "JavaScript", "TypeScript", "HTML5", "CSS3"]
+    skills: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"]
   },
   {
     title: "Backend",
@@ -19,12 +19,24 @@ const skillCategories = [
     skills: ["MongoDB", "Supabase"]
   },
   {
-    title: "Mobile Development",
-    skills: ["React Native", "Expo", "TypeScript"]
+    title: "API & Testing",
+    skills: ["REST API Integration", "Postman", "API Testing", "Error Handling"]
   },
   {
-    title: "Developer Tools",
-    skills: ["Git", "GitHub", "Postman", "VS Code"]
+    title: "Concepts",
+    skills: ["Authentication", "CRUD Operations", "API Integration", "Responsive Design"]
+  },
+  {
+    title: "Programming Languages",
+    skills: ["JavaScript (ES6+)", "C++", "C"]
+  },
+  {
+    title: "Tools & AI",
+    skills: ["Git", "GitHub", "Postman", "VS Code", "ChatGPT", "Gemini", "Claude"]
+  },
+  {
+    title: "Soft Skills",
+    skills: ["Written & Verbal Communication", "Problem Solving", "Adaptability", "Team Collaboration"]
   }
 ];
 
@@ -129,6 +141,7 @@ const SkillCard = ({ title, skills, index }: { title: string; skills: string[]; 
             </g>
           </svg>
         );
+      case "tools & ai":
       case "developer tools":
         return (
           <svg viewBox="0 0 100 100" className="skill-3d-svg">

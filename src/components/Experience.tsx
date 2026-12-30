@@ -50,18 +50,16 @@ const Experience = () => {
             <div className="timeline-content">
               <div className="timeline-header">
                 <h3 className="role-title">Full Stack Developer Intern</h3>
-                <span className="timeline-date">Dec 2025 - July 2026</span>
+                <span className="timeline-date">Dec 2025 – Jul 2026</span>
               </div>
-              <h4 className="company-name">LawDocs</h4>
+              <h4 className="company-name">LawDocs | Jaipur, India</h4>
               <ul className="responsibilities">
-                <li>Developed responsive React.js applications and built reusable UI components.</li>
-                <li>Integrated REST APIs for seamless frontend-backend communication.</li>
-                <li>Worked on Node.js, Express.js and MongoDB to enhance backend features.</li>
-                <li>Built AI-assisted document review workflows to improve compliance analysis.</li>
-                <li>Worked on React Native mobile applications.</li>
-                <li>Implemented authentication, onboarding and KYC workflows.</li>
-                <li>Worked with TypeScript and Expo to enhance application performance.</li>
-                <li>Collaborated with cross-functional teams to understand business requirements.</li>
+                <li>Engineered responsive React.js interfaces and reusable UI components, cutting frontend development time for new modules by roughly 25%.</li>
+                <li>Built 5+ dynamic forms and 3 interactive dashboards for compliance, meetings, and litigation workflows, streamlining data entry for enterprise users.</li>
+                <li>Developed and maintained backend features and REST API endpoints using Node.js, Express.js, and MongoDB, supporting core application workflows.</li>
+                <li>Integrated REST APIs across frontend and backend layers, enabling seamless data flow across multiple enterprise modules.</li>
+                <li>Contributed to AI-assisted document review workflows, helping reduce manual compliance-review time by an estimated 20%.</li>
+                <li>Collaborated with cross-functional product, QA, and design teams across multiple sprints to translate requirements into shipped features.</li>
               </ul>
             </div>
           </div>
@@ -72,14 +70,13 @@ const Experience = () => {
             <div className="timeline-content">
               <div className="timeline-header">
                 <h3 className="role-title">Full Stack Development Intern</h3>
-                <span className="timeline-date">June 2025 – August 2025</span>
+                <span className="timeline-date">Jun 2025 – Aug 2025</span>
               </div>
-              <h4 className="company-name">Regex Software | Jaipur, Rajasthan</h4>
+              <h4 className="company-name">Regex Software | Jaipur, India</h4>
               <ul className="responsibilities">
-                <li>Completed a 45-day Full Stack Development Internship.</li>
-                <li>Worked on frontend and backend web development.</li>
-                <li>Gained practical experience in developing and enhancing web applications.</li>
-                <li>Received a Certificate of Completion.</li>
+                <li>Completed an intensive 45-day full-stack internship, building and shipping frontend and backend features under mentorship.</li>
+                <li>Developed and enhanced web applications using frontend and backend technologies, gaining hands-on experience with the full development lifecycle.</li>
+                <li>Recognized with a Certificate of Completion for consistent delivery and strong technical performance.</li>
               </ul>
             </div>
           </div>

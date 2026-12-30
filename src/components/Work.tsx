@@ -1,12 +1,48 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FiGithub, FiExternalLink, FiLock, FiArrowRight } from "react-icons/fi";
+import {
+  FiGithub,
+  FiExternalLink,
+  FiLock,
+  FiArrowRight,
+  FiArrowLeft,
+  FiX,
+} from "react-icons/fi";
 import "./styles/Work.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
+interface ProjectLink {
+  type: string;
+  url: string;
+  icon: React.ReactNode;
+  disabled: boolean;
+  action?: "case-study";
+}
+
+interface CaseStudy {
+  role: string;
+  timeline: string;
+  overview: string;
+  highlights: string[];
+  metrics: { value: string; label: string }[];
+}
+
+interface Project {
+  number: string;
+  year: string;
+  badge: string;
+  category: string;
+  title: string;
+  description: string;
+  tech: string[];
+  image: string;
+  links: ProjectLink[];
+  caseStudy?: CaseStudy;
+}
+
+const projects: Project[] = [
   {
     number: "01",
     year: "2025",
@@ -14,13 +50,34 @@ const projects = [
     category: "GRC Platform",
     title: "LawDocs Comply",
     description:
-      "A comprehensive Governance, Risk & Compliance platform for legal document management. Built AI-assisted document review workflows and role-based access modules.",
-    tech: ["React.js", "Node.js", "MongoDB", "Express.js"],
+      "Enterprise Governance, Risk & Compliance (GRC) platform supporting regulatory compliance, litigation management, and corporate governance workflows. Built reusable React.js components and dynamic dashboards (reducing redundant UI code by ~30%), integrated REST APIs, and contributed to AI-assisted document review workflows.",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JavaScript", "REST APIs", "Git"],
     image: "/images/lawdocs.png",
     links: [
-      { type: "Case Study", url: "#", icon: <FiExternalLink />, disabled: false },
+      { type: "Case Study", url: "#lawdocs-case-study", icon: <FiExternalLink />, disabled: false, action: "case-study" },
       { type: "Confidential", url: "#", icon: <FiLock />, disabled: true },
     ],
+    caseStudy: {
+      role: "Full Stack Developer Intern · LawDocs",
+      timeline: "Dec 2025 – Jul 2026",
+      overview:
+        "An enterprise Governance, Risk & Compliance (GRC) platform helping organizations manage regulatory compliance, corporate governance, meetings, and litigation workflows with structured data entry and AI-assisted document review.",
+      highlights: [
+        "Engineered responsive React.js interfaces and reusable UI components across multiple enterprise modules.",
+        "Built 5+ dynamic forms and 3 interactive dashboards for compliance, meetings, and litigation workflows.",
+        "Developed and maintained backend features and REST API endpoints using Node.js, Express.js, and MongoDB.",
+        "Integrated REST APIs across frontend and backend layers for seamless data flow between modules.",
+        "Contributed to AI-assisted document review and compliance analysis workflows.",
+        "Collaborated with product, QA, and design teams across multiple sprints to ship production features.",
+      ],
+      metrics: [
+        { value: "~25%", label: "Faster frontend delivery for new modules" },
+        { value: "~30%", label: "Less redundant UI code" },
+        { value: "5+", label: "Dynamic enterprise forms" },
+        { value: "3", label: "Interactive dashboards" },
+        { value: "~20%", label: "Less manual compliance-review time" },
+      ],
+    },
   },
   {
     number: "02",
@@ -49,7 +106,7 @@ const projects = [
     image: "/images/weather.png",
     links: [
       { type: "Live Demo", url: "https://weather-dashboard-4kmj-rltn9isfn-khushijangid2004s-projects.vercel.app", icon: <FiExternalLink />, disabled: false },
-      { type: "GitHub", url: "#", icon: <FiGithub />, disabled: false },
+      { type: "Repo Soon", url: "#", icon: <FiGithub />, disabled: true },
     ],
   },
 ];
@@ -61,112 +118,103 @@ const STACK_OFFSETS = [
 ];
 
 const Work = () => {
-  const sectionRef   = useRef<HTMLDivElement>(null);
-  const deckRef      = useRef<HTMLDivElement>(null);
-  // activeIndex = index in `projects` that is currently the FRONT card
+  const sectionRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const isAnimating  = useRef(false);
+  const [caseStudyProject, setCaseStudyProject] = useState<Project | null>(null);
 
   /* ── Scroll entrance ── */
   useEffect(() => {
     if (!sectionRef.current) return;
     const section = sectionRef.current;
 
-    gsap.fromTo(
-      section.querySelector(".work-left-text"),
-      { opacity: 0, x: -70 },
-      {
-        opacity: 1, x: 0,
-        duration: 1.2,
-        ease: "power3.out",
-        scrollTrigger: { 
-          trigger: section, 
-          start: "top 78%",
-        },
-      }
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        section.querySelector(".work-left-text"),
+        { opacity: 0, x: -70 },
+        {
+          opacity: 1, x: 0,
+          duration: 1.2,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 78%",
+          },
+        }
+      );
 
-    gsap.fromTo(
-      section.querySelector(".work-nav"),
-      { opacity: 0, x: 40 },
-      {
-        opacity: 1, x: 0,
-        duration: 1.0,
-        ease: "power3.out",
-        delay: 0.1,
-        scrollTrigger: { 
-          trigger: section, 
-          start: "top 78%",
-        },
-      }
-    );
+      gsap.fromTo(
+        section.querySelector(".work-nav"),
+        { opacity: 0, x: 40 },
+        {
+          opacity: 1, x: 0,
+          duration: 1.0,
+          ease: "power3.out",
+          delay: 0.1,
+          scrollTrigger: {
+            trigger: section,
+            start: "top 78%",
+          },
+        }
+      );
 
-    gsap.fromTo(
-      section.querySelector(".work-deck-wrapper"),
-      { opacity: 0, y: 80 },
-      {
-        opacity: 1, y: 0,
-        duration: 1.3,
-        ease: "power3.out",
-        delay: 0.15,
-        scrollTrigger: { 
-          trigger: section, 
-          start: "top 75%",
-        },
-      }
-    );
+      gsap.fromTo(
+        section.querySelector(".work-deck-wrapper"),
+        { opacity: 0, y: 80 },
+        {
+          opacity: 1, y: 0,
+          duration: 1.3,
+          ease: "power3.out",
+          delay: 0.15,
+          scrollTrigger: {
+            trigger: section,
+            start: "top 75%",
+          },
+        }
+      );
+    }, section);
+
+    return () => ctx.revert();
   }, []);
 
-  /* ── Get the visual stack order for a given active index ──
-     The 3 cards are displayed in this visual arrangement:
-       slot 0 = back
-       slot 1 = middle
-       slot 2 = front (active)
-     We map project indices to these slots cyclically.
-  */
+  /* ── Close modal on Escape & prevent background scroll ── */
+  useEffect(() => {
+    if (!caseStudyProject) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCaseStudyProject(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [caseStudyProject]);
+
+  /* ── Visual stack order for a given active index ── */
   const getSlot = useCallback(
     (projectIdx: number) => {
       const total = projects.length;
-      // How far is this project from the active one?
       const diff = (projectIdx - activeIndex + total) % total;
-      // diff 0 → front (slot 2), diff 1 → middle (slot 1), diff 2 → back (slot 0)
       return STACK_OFFSETS.length - 1 - (diff % STACK_OFFSETS.length);
     },
     [activeIndex]
   );
 
-  /* ── Advance to next card ── */
-  const handleNext = () => {
-    if (isAnimating.current || !deckRef.current) return;
-    isAnimating.current = true;
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % projects.length);
+  }, []);
 
-    const frontCard = deckRef.current.querySelector(
-      `[data-idx="${activeIndex}"]`
-    ) as HTMLElement;
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + projects.length) % projects.length);
+  }, []);
 
-    // Animate front card sweeping away to the back of the stack
-    gsap.to(frontCard, {
-      x: 60,
-      opacity: 0,
-      scale: 0.85,
-      duration: 0.45,
-      ease: "power2.in",
-      onComplete: () => {
-        // Snap it back invisibly so React's state update can reposition it
-        gsap.set(frontCard, { x: 0, opacity: 0, scale: 0.88 });
-        setActiveIndex((prev) => (prev + 1) % projects.length);
-        // Fade new layout in
-        gsap.to(deckRef.current!.querySelectorAll(".stack-card"), {
-          opacity: (_, el) => {
-            const slot = parseInt((el as HTMLElement).dataset.slot ?? "0");
-            return STACK_OFFSETS[slot]?.opacity ?? 1;
-          },
-          duration: 0.35,
-          ease: "power2.out",
-          onComplete: () => { isAnimating.current = false; },
-        });
-      },
-    });
+  const handleDeckKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") handleNext();
+    if (e.key === "ArrowLeft") handlePrev();
   };
 
   return (
@@ -175,7 +223,6 @@ const Work = () => {
 
         {/* ── Top header: label + heading + nav ── */}
         <div className="work-left">
-          {/* Text group */}
           <div className="work-left-text">
             <span className="work-label">PROJECTS</span>
             <h2 className="work-heading">
@@ -183,31 +230,50 @@ const Work = () => {
             </h2>
             <p className="work-sub">
               A selection of production-grade and personal projects built with
-              modern web &amp; mobile technologies.
+              modern full-stack web technologies.
             </p>
           </div>
 
-          {/* Navigation — right side of header */}
-          <div className="work-nav">
-            <button className="work-nav-btn" onClick={handleNext} aria-label="Next project">
-              <FiArrowRight />
+          {/* Navigation — Prev / Next + counter */}
+          <div className="work-nav" aria-label="Project navigation">
+            <button
+              type="button"
+              className="work-nav-btn"
+              onClick={handlePrev}
+              aria-label="Previous project"
+            >
+              <FiArrowLeft />
             </button>
-            <span className="work-nav-count">
+            <span className="work-nav-count" aria-live="polite">
               {String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
             </span>
+            <button
+              type="button"
+              className="work-nav-btn"
+              onClick={handleNext}
+              aria-label="Next project"
+            >
+              <FiArrowRight />
+            </button>
           </div>
         </div>
 
         {/* ── Full-width stacked card deck ── */}
-        <div className="work-deck-wrapper" ref={deckRef}>
+        <div
+          className="work-deck-wrapper"
+          tabIndex={0}
+          onKeyDown={handleDeckKeyDown}
+          aria-label="Projects carousel — use left and right arrow keys to switch projects"
+        >
           {projects.map((project, idx) => {
-            const slot   = getSlot(idx);
+            const slot = getSlot(idx);
             const offset = STACK_OFFSETS[slot];
+            const isFront = slot === STACK_OFFSETS.length - 1;
 
             return (
               <div
-                key={idx}
-                className={`stack-card ${slot === STACK_OFFSETS.length - 1 ? "stack-card--front" : ""}`}
+                key={project.number}
+                className={`stack-card ${isFront ? "stack-card--front" : ""}`}
                 data-idx={idx}
                 data-slot={slot}
                 style={{
@@ -215,9 +281,8 @@ const Work = () => {
                   opacity: offset.opacity,
                   zIndex: offset.z,
                 }}
-                onClick={slot === STACK_OFFSETS.length - 1 ? undefined : handleNext}
+                onClick={isFront ? undefined : () => setActiveIndex(idx)}
               >
-                {/* Card body */}
                 <div className="stack-card-body">
                   {/* Left info */}
                   <div className="stack-info">
@@ -234,31 +299,50 @@ const Work = () => {
                     <p className="stack-desc">{project.description}</p>
 
                     <div className="stack-tech">
-                      {project.tech.map((t, i) => (
-                        <span key={i} className="tech-pill">{t}</span>
+                      {project.tech.map((t) => (
+                        <span key={t} className="tech-pill">{t}</span>
                       ))}
                     </div>
 
                     <div className="stack-links">
-                      {project.links.map((link, i) => (
-                        <a
-                          key={i}
-                          href={link.url}
-                          className={`stack-btn ${link.disabled ? "btn-disabled" : ""}`}
-                          target={link.disabled ? undefined : "_blank"}
-                          rel="noreferrer"
-                          onClick={(e) => link.disabled && e.preventDefault()}
-                        >
-                          {link.icon}
-                          {link.type} <FiArrowRight className="btn-arrow" />
-                        </a>
-                      ))}
+                      {project.links.map((link) => {
+                        if (link.action === "case-study" && project.caseStudy) {
+                          return (
+                            <button
+                              key={link.type}
+                              type="button"
+                              className="stack-btn stack-btn--primary"
+                              onClick={() => setCaseStudyProject(project)}
+                            >
+                              {link.icon}
+                              {link.type} <FiArrowRight className="btn-arrow" />
+                            </button>
+                          );
+                        }
+
+                        return (
+                          <a
+                            key={link.type}
+                            href={link.url}
+                            className={`stack-btn ${link.disabled ? "btn-disabled" : ""}`}
+                            target={link.disabled ? undefined : "_blank"}
+                            rel={link.disabled ? undefined : "noreferrer"}
+                            aria-disabled={link.disabled}
+                            onClick={(e) => link.disabled && e.preventDefault()}
+                          >
+                            {link.icon}
+                            {link.type} {!link.disabled && <FiArrowRight className="btn-arrow" />}
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
 
                   {/* Right image */}
                   <div className="stack-image">
-                    <img src={project.image} alt={project.title} loading="lazy" />
+                    {project.image && (
+                      <img src={project.image} alt={project.title} loading="lazy" />
+                    )}
                     <div className="stack-image-overlay" />
                   </div>
                 </div>
@@ -267,7 +351,81 @@ const Work = () => {
           })}
         </div>
 
+        {/* ── Dot Indicators ── */}
+        <div className="work-dots" role="tablist" aria-label="Select a project">
+          {projects.map((project, idx) => (
+            <button
+              key={project.number}
+              type="button"
+              role="tab"
+              aria-selected={idx === activeIndex}
+              aria-label={`Show project ${project.number}: ${project.title}`}
+              className={`work-dot ${idx === activeIndex ? "work-dot--active" : ""}`}
+              onClick={() => setActiveIndex(idx)}
+            />
+          ))}
+        </div>
+
       </div>
+
+      {/* ── Case Study Modal ── */}
+      {caseStudyProject && caseStudyProject.caseStudy && (
+        <div
+          className="case-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-modal-title"
+          onClick={() => setCaseStudyProject(null)}
+        >
+          <div className="case-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="case-modal-close"
+              onClick={() => setCaseStudyProject(null)}
+              aria-label="Close case study"
+            >
+              <FiX />
+            </button>
+
+            <span className="work-label">CASE STUDY</span>
+            <h3 className="case-modal-title" id="case-modal-title">
+              {caseStudyProject.title}
+            </h3>
+            <p className="case-modal-meta">
+              {caseStudyProject.caseStudy.role} · {caseStudyProject.caseStudy.timeline}
+            </p>
+            <p className="case-modal-overview">{caseStudyProject.caseStudy.overview}</p>
+
+            {/* Impact metrics */}
+            <div className="case-modal-metrics">
+              {caseStudyProject.caseStudy.metrics.map((m) => (
+                <div key={m.label} className="case-metric">
+                  <span className="case-metric-value">{m.value}</span>
+                  <span className="case-metric-label">{m.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <h4 className="case-modal-subtitle">Key Contributions</h4>
+            <ul className="case-modal-list">
+              {caseStudyProject.caseStudy.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <h4 className="case-modal-subtitle">Tech Stack</h4>
+            <div className="stack-tech">
+              {caseStudyProject.tech.map((t) => (
+                <span key={t} className="tech-pill">{t}</span>
+              ))}
+            </div>
+
+            <p className="case-modal-note">
+              <FiLock aria-hidden="true" /> Source code and live deployment are private under company confidentiality.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

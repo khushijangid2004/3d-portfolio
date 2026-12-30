@@ -1,5 +1,5 @@
 import { PropsWithChildren, useEffect, useState } from "react";
-import { FiGithub, FiLinkedin, FiFileText, FiArrowDown } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiFileText, FiArrowDown, FiEye } from "react-icons/fi";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { smoother } from "./Navbar";
@@ -8,11 +8,10 @@ import "./styles/Landing.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const ROLES = [
-  "Full Stack Developer",
+  "Full Stack Developer (MERN)",
   "Software Engineer",
   "React.js Developer",
   "Node.js Developer",
-  "MERN Stack Developer",
   "Building Scalable Web Apps"
 ];
 
@@ -22,6 +21,8 @@ const TypewriterText = ({ texts, typingSpeed = 80, deletingSpeed = 40, pauseDela
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    if (texts.length === 0) return;
+
     let timer: ReturnType<typeof setTimeout>;
     const fullText = texts[currentIndex];
 
@@ -33,12 +34,12 @@ const TypewriterText = ({ texts, typingSpeed = 80, deletingSpeed = 40, pauseDela
           setCurrentIndex((prev) => (prev + 1) % texts.length);
         }
       }, deletingSpeed);
+    } else if (currentText.length === fullText.length) {
+      // Pause at end of word before deleting; cleaned up properly on unmount/update.
+      timer = setTimeout(() => setIsDeleting(true), pauseDelay);
     } else {
       timer = setTimeout(() => {
-        setCurrentText((prev) => fullText.substring(0, prev.length + 1));
-        if (currentText.length === fullText.length) {
-          timer = setTimeout(() => setIsDeleting(true), pauseDelay);
-        }
+        setCurrentText(fullText.substring(0, currentText.length + 1));
       }, typingSpeed);
     }
 
@@ -48,7 +49,7 @@ const TypewriterText = ({ texts, typingSpeed = 80, deletingSpeed = 40, pauseDela
   return (
     <>
       {currentText}
-      <span className="cursor-blink">|</span>
+      <span className="cursor-blink" aria-hidden="true">|</span>
     </>
   );
 };
@@ -89,6 +90,12 @@ const Landing = ({ children }: PropsWithChildren) => {
           stagger: 0.15 
         }, "-=1.0");
 
+        entranceTl.from(".scroll-indicator", {
+          opacity: 0,
+          y: 12,
+          duration: 0.7
+        }, "-=0.5");
+
         // --- SCROLL ANIMATION ---
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -108,6 +115,11 @@ const Landing = ({ children }: PropsWithChildren) => {
         tl.to(".landing-bg-text", {
           opacity: 0,
           y: -60,
+          ease: "none"
+        }, 0);
+
+        tl.to(".scroll-indicator", {
+          opacity: 0,
           ease: "none"
         }, 0);
       });
@@ -158,17 +170,17 @@ const Landing = ({ children }: PropsWithChildren) => {
                 <span className="bio-highlight">Node.js</span>,{" "}
                 <span className="bio-highlight">Express.js</span>,{" "}
                 <span className="bio-highlight">MongoDB</span> and{" "}
-                <span className="bio-highlight">React Native</span>.
+                <span className="bio-highlight">REST APIs</span>.
                 <br />
-                Currently building Enterprise GRC and Digital Lending platforms.
+                Experienced in Enterprise GRC, dynamic dashboards, and AI-assisted workflows.
                 <br />
                 <em>Open to Full-Time Software Engineering Opportunities.</em>
               </p>
 
               {/* Availability indicator */}
-              <div className="availability" aria-label="Currently available">
+              <div className="availability" aria-label="Currently open to full-time roles in Jaipur or remote">
                 <span className="dot" aria-hidden="true"></span>
-                Open to Full-Time Roles
+                Open to Full-Time Roles · Jaipur / Remote
               </div>
 
               {/* ── CTA Buttons ── */}
@@ -191,11 +203,23 @@ const Landing = ({ children }: PropsWithChildren) => {
                 </a>
 
                 <a
+                  href="/models/Khushi_Jangid_Resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cta-icon"
+                  aria-label="Preview Resume in new tab"
+                  title="Preview Resume"
+                >
+                  <FiEye />
+                </a>
+
+                <a
                   href="https://github.com/khushijangid2004"
                   target="_blank"
                   rel="noreferrer"
                   className="cta-icon"
                   aria-label="GitHub profile"
+                  title="GitHub"
                 >
                   <FiGithub />
                 </a>
@@ -206,6 +230,7 @@ const Landing = ({ children }: PropsWithChildren) => {
                   rel="noreferrer"
                   className="cta-icon"
                   aria-label="LinkedIn profile"
+                  title="LinkedIn"
                 >
                   <FiLinkedin />
                 </a>
@@ -215,24 +240,35 @@ const Landing = ({ children }: PropsWithChildren) => {
             {/* ── Center: Character/Profile image from Scene.tsx ── */}
             {children}
 
-            {/* ── Right: Stats (honest, resume-based) ── */}
+            {/* ── Right: Stats (resume-sourced) ── */}
             <div className="landing-right">
               <div className="stat-block">
-                <span className="stat-num">7</span>
+                <span className="stat-num">8+</span>
                 <span className="stat-text">MONTHS<br />EXPERIENCE</span>
               </div>
               <div className="stat-block">
-                <span className="stat-num">2</span>
-                <span className="stat-text">ENTERPRISE<br />PROJECTS</span>
+                <span className="stat-num">3</span>
+                <span className="stat-text">FEATURED<br />PROJECTS</span>
               </div>
               <div className="stat-block">
-                <span className="stat-num">5+</span>
-                <span className="stat-text">TECH<br />STACKS</span>
+                <span className="stat-num">25%</span>
+                <span className="stat-text">FASTER UI<br />DELIVERY</span>
               </div>
             </div>
 
           </div>
         </div>
+
+        {/* Scroll hint */}
+        <button
+          type="button"
+          className="scroll-indicator"
+          onClick={() => scrollToSection("about")}
+          aria-label="Scroll to About section"
+        >
+          <span className="scroll-indicator-text">Scroll</span>
+          <FiArrowDown className="scroll-indicator-icon" />
+        </button>
       </div>
     </>
   );

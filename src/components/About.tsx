@@ -261,7 +261,7 @@ const About = () => {
             <div className="bento-body">
               <h3 className="bento-title">Who I Am</h3>
               <p className="bento-desc">
-                I'm <strong>Khushi Jangid</strong>, a Full Stack Developer based in Jaipur, India, specializing in the MERN stack (<strong>MongoDB, Express, React, Node</strong>). I have a passion for crafting production-grade web applications and high-fidelity mobile apps with clean, maintainable architecture.
+                I'm <strong>Khushi Jangid</strong>, a Full Stack Developer (MERN) based in Jaipur, India, specializing in <strong>React.js, Node.js, Express.js, and MongoDB</strong>. Experienced in building dashboards, dynamic forms, workflow-based enterprise applications, REST API integrations, and AI-assisted development.
               </p>
             </div>
           </BentoCard>
@@ -293,10 +293,10 @@ const About = () => {
               <h3 className="bento-title">MERN Stack</h3>
               <div className="bento-tech-badges">
                 <span className="tech-badge">MongoDB</span>
-                <span className="tech-badge">Express</span>
-                <span className="tech-badge">React</span>
+                <span className="tech-badge">Express.js</span>
+                <span className="tech-badge">React.js</span>
                 <span className="tech-badge">Node.js</span>
-                <span className="tech-badge">React Native</span>
+                <span className="tech-badge">REST APIs</span>
               </div>
             </div>
           </BentoCard>
@@ -310,7 +310,7 @@ const About = () => {
             <div className="bento-body">
               <h3 className="bento-title">LawDocs</h3>
               <p className="bento-desc">
-                Built AI-assisted document workflows, integrated core <em>REST APIs</em>, and designed scalable authentication & onboarding flows.
+                Built 5+ dynamic forms, 3 interactive dashboards, <em>REST APIs</em>, and AI-assisted document review workflows for enterprise modules.
               </p>
             </div>
           </BentoCard>

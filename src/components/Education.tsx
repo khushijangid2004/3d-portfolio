@@ -49,10 +49,10 @@ const Education = () => {
             <div className="timeline-dot"></div>
             <div className="timeline-content">
               <div className="timeline-header">
-                <h3 className="role-title">Bachelor of Technology (B.Tech) — Information Technology and Engineering</h3>
-                <span className="timeline-date">2022 – 2026</span>
+                <h3 className="role-title">B.Tech, Information Technology</h3>
+                <span className="timeline-date">Nov 2022 – Apr 2026</span>
               </div>
-              <h4 className="company-name">SKIT College (Rajasthan Technical University) | Jaipur, India</h4>
+              <h4 className="company-name">SKIT College (Rajasthan Technical University)</h4>
             </div>
           </div>
 
@@ -61,11 +61,11 @@ const Education = () => {
             <div className="timeline-dot"></div>
             <div className="timeline-content">
               <div className="timeline-header">
-                <h3 className="role-title">12th — Raj Shree Academy Sr. Sec. School</h3>
-                <span className="timeline-date">2021 – 2022</span>
+                <h3 className="role-title">12th Standard — Raj Shree Academy Sr. Sec. School</h3>
+                <span className="timeline-date">Apr 2021 – Apr 2022</span>
               </div>
               <h4 className="company-name">Jaipur, Rajasthan</h4>
-              <p className="education-details">Percentage: 89%</p>
+              <p className="education-details">89%</p>
             </div>
           </div>
 
@@ -74,11 +74,11 @@ const Education = () => {
             <div className="timeline-dot"></div>
             <div className="timeline-content">
               <div className="timeline-header">
-                <h3 className="role-title">10th — Raj Shree Academy Sr. Sec. School</h3>
-                <span className="timeline-date">2019 – 2020</span>
+                <h3 className="role-title">10th Standard — Raj Shree Academy Sr. Sec. School</h3>
+                <span className="timeline-date">Apr 2019 – Apr 2020</span>
               </div>
               <h4 className="company-name">Jaipur, Rajasthan</h4>
-              <p className="education-details">Percentage: 84.69%</p>
+              <p className="education-details">84.69%</p>
             </div>
           </div>
         </div>
